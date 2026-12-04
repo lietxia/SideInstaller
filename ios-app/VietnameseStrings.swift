@@ -1538,4 +1538,9 @@ let vietnameseStrings: [String: String] = [
         "Ứng dụng trên Apple ID miễn phí dùng được bảy ngày. Gia hạn một ứng dụng sẽ tính lại bảy ngày từ đầu.",
     "Its IPA is gone. Install it again to refresh it.":
         "Tệp IPA của ứng dụng này không còn nữa. Hãy cài lại để gia hạn.",
+
+
+    // Beta label
+    "Beta": "Beta",
+
 ]

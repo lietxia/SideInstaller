@@ -1540,4 +1540,9 @@ let italianStrings: [String: String] = [
         "Le app di un Apple ID gratuito durano sette giorni. Rinnovandone una, i suoi sette giorni ripartono.",
     "Its IPA is gone. Install it again to refresh it.":
         "La sua IPA non c'è più. Installala di nuovo per rinnovarla.",
+
+
+    // Beta label
+    "Beta": "Beta",
+
 ]
