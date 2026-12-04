@@ -7,7 +7,7 @@
 **Installez SideStore et LiveContainer directement sur votre iPhone — aucun PC requis.**
 
 [![Install](https://img.shields.io/badge/Install-SideInstaller-2ea44f?style=for-the-badge)](https://sideinstaller.net/)
-[![Version](https://img.shields.io/badge/version-2.2.0-2669ed?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.4.1-2669ed?style=for-the-badge)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-iOS-lightgrey?style=for-the-badge&logo=apple)](#configuration-requise)
 [![License](https://img.shields.io/badge/license-Custom-orange?style=for-the-badge)](LICENSE.md)
 
@@ -47,24 +47,6 @@
 
 ---
 
-## Sur cette page
-
-- [Qu'est-ce que c'est](#quest-ce-que-cest)
-- [Configuration requise](#configuration-requise)
-- [Comment l'utiliser](#comment-lutiliser)
-  - [Méthode A — siboot](#méthode-a--siboot-ios-27-sans-pc)
-  - [Méthode B — certificat d'entreprise](#méthode-b--certificat-dentreprise-ios-plus-ancien)
-  - [Liens](#liens)
-  - [Raccourcis](#raccourcis)
-- [Compatibilité](#compatibilité)
-  - [iOS 26.4 à 26.x : un fichier de jumelage à distance](#ios-264-à-26x--un-fichier-de-jumelage-à-distance)
-- [SideInstaller est-il sûr?](#sideinstaller-est-il-sûr)
-- [Structure du projet](#structure-du-projet)
-- [Contribuer](#contribuer)
-- [Licence](#licence)
-
----
-
 ## Qu'est-ce que c'est
 
 SideStore et LiveContainer sont actuellement la meilleure façon de sideloader sur iOS. Mais il y a
@@ -88,110 +70,59 @@ Et comme c'est open source, vous n'avez pas à me croire sur parole. Le code com
 
 ## Configuration requise
 
-Avant de commencer, assurez-vous d'avoir :
-
-- **Un iPhone ou un iPad** sous **iOS 27 ou version ultérieure** — sous iOS 17.4 et versions
-  ultérieures avec un fichier de jumelage créé sur un ordinateur ; depuis iOS 26.4, un
-  [fichier de jumelage à distance](#ios-264-à-26x--un-fichier-de-jumelage-à-distance) est nécessaire.
-  Consultez le [tableau de compatibilité](#compatibilité).
-- **Le Wi-Fi** (uniquement la première fois).
-- **Le Mode développeur** activé (pour la méthode siboot).
-- **Vos identifiants de compte Apple** — utilisés uniquement sur l'appareil pour signer les apps ;
-  jamais collectés.
+- Un iPhone ou un iPad sous iOS 27+ (iOS 17.4+ avec un fichier de jumelage créé sur un ordinateur ; depuis iOS 26.4, un
+  [fichier de jumelage à distance](#ios-264-à-26x--un-fichier-de-jumelage-à-distance))
+- Wi-Fi (uniquement la première fois)
+- Vos identifiants de compte Apple (non collectés)
 
 ## Comment l'utiliser
 
-Il existe deux méthodes d'installation. Choisissez celle qui correspond à votre version d'iOS :
-
-| Votre situation | Méthode | PC nécessaire ? |
-| --- | --- | --- |
-| iOS 27 ou version ultérieure | [Méthode A — siboot](#méthode-a--siboot-ios-27-sans-pc) (recommandée) | Non |
-| iOS 17.4 – 26.7, ou si siboot ne fonctionne pas chez vous | [Méthode B — certificat d'entreprise](#méthode-b--certificat-dentreprise-ios-plus-ancien) | Oui, une fois |
-
-### Méthode A — siboot (iOS 27+, sans PC)
-
 [siboot](https://github.com/FrizzleM/siboot) installe SideInstaller depuis l'iPhone lui-même, signé
-avec votre propre compte Apple : ni ordinateur ni certificat. Il vous faut **iOS 27 ou une version
-ultérieure**, le **Wi-Fi** et le **Mode développeur activé**. Le site
-[sideinstaller.net](https://sideinstaller.net/) montre les étapes 1 à 3 en images.
+avec votre propre compte Apple : ni ordinateur ni certificat. C'est une commande dans a-Shell mini (ou
+a-Shell), avec LocalDevVPN connecté. Il vous faut iOS 27 ou une version ultérieure, le Wi-Fi et
+Developer Mode activé. [sideinstaller.net](https://sideinstaller.net/install.html) montre les mêmes étapes.
 
-#### Étape 1 — Installer trois apps gratuites
-
-Installez les trois depuis l'App Store :
-
-- [rootshell](https://apps.apple.com/app/rootshell-local-terminal-ssh/id6755794662)
-- [Open Minis](https://apps.apple.com/app/id6759188481)
-- [LocalDevVPN](https://apps.apple.com/app/id6755608044)
-
-#### Étape 2 — Jumeler dans rootshell
-
-1. Dans rootshell, activez **Réglages › Mode journal de position › Session uniquement**.
-2. Appuyez sur **Local Shell**, puis sur **Open** en haut à droite.
-3. Exécutez ces commandes **une ligne à la fois** :
+1. **Installer les apps.** Installez [a-Shell mini](https://apps.apple.com/app/id1543537943) et
+   [LocalDevVPN](https://apps.apple.com/app/id6755608044), tous deux gratuits sur l'App Store. Le
+   [a-Shell](https://apps.apple.com/app/id1473805438) complet fonctionne aussi.
+2. **Activer Developer Mode** dans Réglages › Confidentialité et sécurité › Developer Mode, puis redémarrer.
+   Pas encore en vue ? Il apparaît quand siboot attend le jumelage, activez-le alors.
+3. **Lancer siboot.** Connectez LocalDevVPN, puis ouvrez a-Shell mini, collez ceci et appuyez sur Retour :
 
    ```sh
-   curl -fsSLO https://raw.githubusercontent.com/FrizzleM/siboot/main/rootshell/bin/siboot-pair.wasm
+   curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh
    ```
 
-   ```sh
-   ifconfig en0 > ifconfig.txt
-   ```
+   Cela installe siboot et ouvre sa page dans a-Shell. Touchez **Autoriser** quand a-Shell demande
+   le réseau local. Choisissez SideInstaller dans l'onglet Installation et touchez **Installer**.
+   La première fois, l'iPhone se jumelle avec lui-même : touchez **Start pairing** (Picture in Picture garde siboot en cours d'exécution
+   et affiche le code), ouvrez
+   **Réglages › Confidentialité et sécurité › Developer Mode**, faites défiler jusqu'en bas,
+   touchez **Pair with siboot**, puis saisissez votre code de verrouillage et le code à 6 chiffres.
+   Revenez dans a-Shell une fois que Réglages indique que tout est appairé (les prochaines exécutions
+   utilisent le jumelage enregistré). Saisissez ensuite l'e-mail, le mot de passe et le code de
+   vérification de votre compte Apple. La première fois, faites confiance à votre compte Apple dans
+   **Réglages › Général › VPN et gestion des appareils**. Laissez a-Shell ouvert pendant que siboot
+   travaille ; ensuite, tapez simplement `siboot` dedans.
+4. **Ouvrir SideInstaller.** Avec LocalDevVPN connecté, connectez-vous avec votre compte Apple et touchez
+   **Installer SideStore** ou **Installer SideStore + LiveContainer**.
 
-   ```sh
-   ./siboot-pair.wasm
-   ```
+### Certificats d'entreprise (ancienne méthode)
 
-4. Ouvrez **Réglages › Confidentialité et sécurité › Mode développeur**, faites défiler jusqu'en
-   bas, appuyez sur **Jumeler avec siboot**, puis saisissez votre code de verrouillage et le code
-   qu'affiche rootshell.
-5. **Laissez rootshell ouvert** — ne le fermez pas.
-
-#### Étape 3 — Installer depuis Open Minis
-
-1. Connectez **LocalDevVPN**.
-2. Dans **Open Minis**, appuyez sur l'icône de la console en haut à droite, puis sur
-   **Shell Terminal**.
-3. Exécutez :
-
-   ```sh
-   wget -qO- https://raw.githubusercontent.com/FrizzleM/siboot/main/minis/install.sh | sh
-   ```
-
-4. Saisissez le code de transfert qu'affiche rootshell — **uniquement la première fois** ; ensuite,
-   siboot utilise le fichier de jumelage qu'il a enregistré.
-5. Saisissez l'**e-mail**, le **mot de passe** et le **code de vérification** de votre compte Apple.
-6. **Laissez Minis ouvert** jusqu'à ce qu'il indique avoir terminé. La première fois, faites
-   confiance à votre compte Apple dans **Réglages › Général › VPN et gestion des appareils**.
-
-#### Étape 4 — Ouvrir SideInstaller
-
-**LocalDevVPN restant connecté**, connectez-vous avec votre compte Apple et appuyez sur
-**Installer SideStore** ou sur **Installer SideStore + LiveContainer**. C'est terminé.
-
-> **Après le jumelage :** exécuter `siboot developer-mode` dans Open Minis demande à l'iPhone
-> d'afficher l'interrupteur Mode développeur dans les Réglages ; ajoutez `--turn-on` pour l'activer.
-> Voir les [détails](https://github.com/FrizzleM/siboot/blob/main/minis/README.md#developer-mode).
-
-### Méthode B — certificat d'entreprise (iOS plus ancien)
-
-Sur les versions d'iOS antérieures à 27, ou si siboot ne fonctionne pas chez vous, installez
-SideInstaller avec l'un des certificats d'entreprise proposés sur
-[sideinstaller.net/#legacy](https://sideinstaller.net/#legacy), puis reprenez à l'**étape 4** ci-dessus.
-(Les versions plus anciennes nécessitent également un fichier de jumelage — voir
-[Compatibilité](#compatibilité).)
+Avant iOS 27, ou si siboot ne fonctionne pas chez vous, installez SideInstaller avec l'un des
+certificats d'entreprise disponibles sur
+[sideinstaller.net/#legacy](https://sideinstaller.net/#legacy), puis reprenez à l'**étape 4**.
 
 ### Liens
 
-SideInstaller reconnaît trois types de liens `sideinstaller://` et demande confirmation avant
-d'agir sur l'un d'eux :
+SideInstaller ouvre trois types de liens `sideinstaller://` et demande confirmation avant d'agir sur
+l'un d'eux :
 
-| Lien | Ce qu'il fait |
-| --- | --- |
-| `sideinstaller://install?url=<percent-encoded https link to an .ipa>` | Télécharge l'IPA en tant que .ipa personnalisé et l'installe — pour les installations en un seul appui depuis un site web. |
-| `sideinstaller://pairingFile?data=<base64 pairing file>` | Importe un fichier de jumelage. SideStore en renvoie un lorsqu'on le lui demande avec `sidestore://pairing?urlname=sideinstaller` — c'est ce que fait **Le récupérer depuis SideStore** sur la carte « Fichier de jumelage ». |
-| `sideinstaller://certificate?data=<base64 PKCS#12>&password=<password>` | Fait signer les apps par SideInstaller avec ce certificat à partir de ce moment, une fois qu'Apple l'a répertorié parmi les certificats de votre Apple ID. |
+- `sideinstaller://install?url=<percent-encoded https link to an .ipa>` télécharge l'IPA en tant que .ipa personnalisé et l'installe, pour les installations en un seul appui depuis un site web.
+- `sideinstaller://pairingFile?data=<base64 pairing file>` importe un fichier de jumelage. SideStore en renvoie un lorsqu'on le lui demande avec `sidestore://pairing?urlname=sideinstaller`, c'est ce que fait **Récupérer depuis SideStore** sur la carte « Fichier de jumelage ».
+- `sideinstaller://certificate?data=<base64 PKCS#12>&password=<password>` fait signer les apps par SideInstaller avec ce certificat à partir de ce moment, une fois qu'Apple l'a répertorié parmi les certificats de votre Apple ID.
 
-**Utiliser le certificat de SideStore** (dans la fenêtre « Un certificat existe déjà » et sur la
+L'option **Use SideStore's certificate** (dans la fenêtre « Un certificat existe déjà » et sur la
 page Certificats) demande à SideStore le sien avec
 `sidestore://certificate?callback_template=sideinstaller://certificate?data=$(BASE64_CERT)&password=$(PASSWORD)`
 (encodé en pourcentage), afin qu'un certificat d'Apple ID gratuit serve aux deux apps. Cette
@@ -206,8 +137,8 @@ le cas où iOS n'ouvre pas l'app tout seul.
 
 ### Raccourcis
 
-Les outils de SideInstaller sont des actions de l'app Raccourcis : un raccourci, une automatisation,
-le bouton Action ou Siri peuvent donc les exécuter :
+Les outils de SideInstaller sont des actions de l'app Raccourcis, donc un raccourci, une automatisation,
+le bouton Action ou Siri peuvent les exécuter :
 
 - **Simulation de position :** Set Location (un lieu choisi sur la carte, une adresse ou un
   emplacement fourni par une autre action), Set Location to Coordinates, Set Location to Saved
@@ -219,7 +150,7 @@ le bouton Action ou Siri peuvent donc les exécuter :
 - **Installation :** Install App (SideStore, LiveContainer + SideStore, Madeira ou AltStore, stable
   ou nightly), Install IPA et Install IPA from URL. Ces actions ouvrent SideInstaller, car une
   installation peut s'arrêter pour y demander quelque chose.
-- **Jumelage et autres :** Get Pairing File, Import Pairing File, Install Pairing File into Apps,
+- **Jumelage et le reste :** Get Pairing File, Import Pairing File, Install Pairing File into Apps,
   Show Developer Mode in Settings, Is LocalDevVPN Connected, Connect LocalDevVPN et Get Activity
   Log.
 
@@ -235,11 +166,11 @@ langue de SideInstaller.
 
 ## Compatibilité
 
-| iOS | Compatible ? |
+| iOS | Est-ce compatible ? |
 | --- | --- |
-| 27+ | ✅ Oui — aucun PC nécessaire avec siboot |
-| 26.4 – 26.7 | ⚠️ Oui, mais [un fichier de jumelage à distance est nécessaire](#ios-264-à-26x--un-fichier-de-jumelage-à-distance), et cela demande un PC |
-| 17.4 – 26.3 | ⚠️ Oui, mais [un fichier de jumelage est nécessaire](https://docs.sidestore.io/docs/advanced/alternative#pairing), et cela demande un PC |
+| 27+ | ✅ Oui |
+| 26.4 - 26.7 | ⚠️ Oui, mais [un fichier de jumelage à distance est nécessaire](#ios-264-à-26x--un-fichier-de-jumelage-à-distance), et cela nécessite un PC |
+| 17.4 - 26.3 | ⚠️ Oui, mais [un fichier de jumelage est nécessaire](https://docs.sidestore.io/docs/advanced/alternative#pairing), et cela nécessite un PC |
 | <17.4 | ❌ Non |
 
 ### iOS 26.4 à 26.x : un fichier de jumelage à distance
@@ -251,18 +182,17 @@ soit leur âge. Un fichier de jumelage à distance (RPPairing) fonctionne toujou
 
 1. Sur un Mac, un PC Windows ou un ordinateur Linux, ouvrez
    [idevice_pair](https://github.com/jkcoxson/idevice_pair/releases/latest) et branchez l'iPhone.
-   Appuyez sur **Trust** s'il le demande.
-2. Sélectionnez l'iPhone, choisissez **Remote pairing**, cliquez sur **Create** et gardez
+   Touchez **Faire confiance** s'il le demande.
+2. Sélectionnez l'iPhone, choisissez **Appairage à distance**, cliquez sur **Créer** et gardez
    l'iPhone déverrouillé jusqu'à la fin.
-3. Cliquez sur **Save to file…** et envoyez le fichier à l'iPhone par AirDrop, iCloud Drive ou un
+3. Cliquez sur **Enregistrer sous…** et envoyez le fichier à l'iPhone par AirDrop, iCloud Drive ou un
    câble.
-4. Dans SideInstaller, appuyez sur **Importer le fichier de jumelage** (ou sur **Remplacer**) et
-   choisissez-le.
+4. Dans SideInstaller, touchez **Importer le fichier de jumelage** (ou **Remplacer**) et choisissez-le.
 
 Un fichier de jumelage exporté depuis [iLoader](https://github.com/nab138/iloader)
 (**Manage Pairing File** › **Export**) contient les deux types et fonctionne également.
 
-## SideInstaller est-il sûr?
+## SideInstaller est-il sûr ?
 
 SideInstaller est conçu avec la sécurité et la confidentialité à l'esprit. L'app est entièrement
 locale et open source, ce qui signifie que n'importe qui peut vérifier exactement ce qu'elle fait.
@@ -299,9 +229,9 @@ dépôt et [sideinstaller.net](https://sideinstaller.net/) est déployé. Aucun 
 enregistré dans l'un ou l'autre des dépôts.
 
 siboot, qui installe SideInstaller [depuis l'iPhone lui-même](#comment-lutiliser), se trouve dans
-[FrizzleM/siboot](https://github.com/FrizzleM/siboot). Il compile les crates fournis dans ce dépôt
-ainsi que `apple_session.rs` et `error_text.rs` de rust-core par l'intermédiaire d'un sous-module
-épinglé à un commit : un changement ici n'atteint siboot que lorsque cette référence est mise à jour.
+[FrizzleM/siboot](https://github.com/FrizzleM/siboot). Depuis la 2.0.0, c'est un programme Python pour
+a-Shell avec son propre moteur, donc un changement ici ne lui parvient pas. Sa version rootshell,
+abandonnée, a compilé les crates fournis dans ce dépôt via un sous-module épinglé à un commit.
 
 ## Contribuer
 

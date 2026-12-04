@@ -7,7 +7,7 @@
 **PC 없이 iPhone에 SideStore와 LiveContainer를 바로 설치하세요.**
 
 [![Install](https://img.shields.io/badge/Install-SideInstaller-2ea44f?style=for-the-badge)](https://sideinstaller.net/)
-[![Version](https://img.shields.io/badge/version-2.2.0-2669ed?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.4.1-2669ed?style=for-the-badge)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-iOS-lightgrey?style=for-the-badge&logo=apple)](#요구-사항)
 [![License](https://img.shields.io/badge/license-Custom-orange?style=for-the-badge)](LICENSE.md)
 
@@ -35,24 +35,6 @@
 
 ---
 
-## 이 페이지에서
-
-- [어떤 앱인가요](#어떤-앱인가요)
-- [요구 사항](#요구-사항)
-- [사용 방법](#사용-방법)
-  - [방법 A — siboot (iOS 27 이상, PC 불필요)](#방법-a--siboot-ios-27-이상-pc-불필요)
-  - [방법 B — 기업 인증서 (구버전 iOS)](#방법-b--기업-인증서-구버전-ios)
-  - [링크](#링크)
-  - [단축어](#단축어)
-- [호환성](#호환성)
-  - [iOS 26.4에서 26.x까지: 원격 페어링 파일](#ios-264에서-26x까지-원격-페어링-파일)
-- [SideInstaller는 안전한가요?](#sideinstaller는-안전한가요)
-- [프로젝트 구조](#프로젝트-구조)
-- [기여하기](#기여하기)
-- [라이선스](#라이선스)
-
----
-
 ## 어떤 앱인가요
 
 SideStore와 LiveContainer는 현재 iOS에서 사이드로드하는 가장 좋은 방법입니다. 그러나 큰 문제가 하나 있습니다. 설치하려면 PC가 필요하고, 많은 사람이 PC를 가지고 있지 않다는 점입니다. 그래서 PC 없이 iPhone에 두 앱을 바로 설치해 주는 무료 오픈 소스 iOS 앱, SideInstaller를 만들었습니다.
@@ -65,92 +47,38 @@ SideInstaller는 설치 과정을 모두 기기 안에서 처리합니다. 평�
 
 ## 요구 사항
 
-시작하기 전에 다음을 준비하세요:
-
-- **iPhone 또는 iPad** (iOS 27 이상) — iOS 17.4 이상에서는 컴퓨터에서 만든 페어링 파일이 있으면 사용할 수 있고, iOS 26.4부터는 [원격 페어링 파일](#ios-264에서-26x까지-원격-페어링-파일)이 필요합니다. [호환성 표](#호환성)를 참고하세요.
-- **Wi-Fi** (처음 한 번만 필요).
-- **개발자 모드** 켜기 (siboot 방식).
-- **Apple 계정 자격 증명** — 앱 서명에만 기기 안에서 사용하며, 수집하지 않습니다.
+- iOS 27 이상의 iPhone 또는 iPad (컴퓨터에서 만든 페어링 파일이 있으면 iOS 17.4+에서도 사용할 수 있고, iOS 26.4부터는 [원격 페어링 파일](#ios-264에서-26x까지-원격-페어링-파일)이 필요합니다)
+- Wi-Fi (처음 한 번만 필요)
+- Apple 계정 자격 증명 (수집하지 않음)
 
 ## 사용 방법
 
-두 가지 설치 방법이 있습니다. iOS 버전에 맞는 방법을 선택하세요:
+[siboot](https://github.com/FrizzleM/siboot)은 iPhone 자체에서 SideInstaller를 설치하며, 사용자의 Apple 계정으로 서명하므로 컴퓨터도 인증서도 필요 없습니다. a-Shell mini(또는 a-Shell)에서 명령 한 줄이면 되고, LocalDevVPN이 연결되어 있어야 합니다. iOS 27 이상, Wi-Fi, 개발자 모드가 켜져 있어야 합니다. [sideinstaller.net](https://sideinstaller.net/install.html)에서도 같은 단계를 보여 줍니다.
 
-| 상황 | 방법 | PC 필요? |
-| --- | --- | --- |
-| iOS 27 이상 | [방법 A — siboot](#방법-a--siboot-ios-27-이상-pc-불필요) (권장) | 아니요 |
-| iOS 17.4 – 26.7, 또는 siboot이 작동하지 않는 경우 | [방법 B — 기업 인증서](#방법-b--기업-인증서-구버전-ios) | 예, 한 번만 |
-
-### 방법 A — siboot (iOS 27 이상, PC 불필요)
-
-[siboot](https://github.com/FrizzleM/siboot)은 iPhone 자체에서 SideInstaller를 설치하며, 사용자의 Apple 계정으로 서명합니다. 컴퓨터도 인증서도 필요 없습니다. **iOS 27 이상**, **Wi-Fi**, **개발자 모드 켜짐**이 필요합니다. [sideinstaller.net](https://sideinstaller.net/) 웹사이트에서 1~3단계를 화면으로 보여 줍니다.
-
-#### 1단계 — 무료 앱 3개 설치
-
-App Store에서 세 앱을 모두 설치하세요:
-
-- [rootshell](https://apps.apple.com/app/rootshell-local-terminal-ssh/id6755794662)
-- [Open Minis](https://apps.apple.com/app/id6759188481)
-- [LocalDevVPN](https://apps.apple.com/app/id6755608044)
-
-#### 2단계 — rootshell에서 페어링
-
-1. rootshell에서 **설정 › 위치 일기 모드 › 세션 전용**을 켜세요.
-2. **Local Shell**을 탭한 다음 오른쪽 위의 **Open**을 탭하세요.
-3. 다음 명령을 **한 줄씩** 실행하세요:
+1. **앱을 설치하세요.** [a-Shell mini](https://apps.apple.com/app/id1543537943)와 [LocalDevVPN](https://apps.apple.com/app/id6755608044)을 둘 다 App Store에서 무료로 설치하세요. [a-Shell](https://apps.apple.com/app/id1473805438)을 사용해도 됩니다.
+2. **개발자 모드를 켜세요.** 설정 › 개인정보 보호 및 보안 › 개발자 모드에서 켠 다음 기기를 다시 시작하세요. 아직 보이지 않으면 siboot이 페어링을 기다리는 동안 나타나므로 그때 켜면 됩니다.
+3. **siboot를 실행하세요.** LocalDevVPN을 연결한 다음 a-Shell mini를 열고 아래를 붙여넣고 Return을 누르세요:
 
    ```sh
-   curl -fsSLO https://raw.githubusercontent.com/FrizzleM/siboot/main/rootshell/bin/siboot-pair.wasm
+   curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh
    ```
 
-   ```sh
-   ifconfig en0 > ifconfig.txt
-   ```
+   그러면 siboot이 설치되고 a-Shell에서 siboot의 페이지가 열립니다. a-Shell이 로컬 네트워크를 요청하면 **허용**을 탭하세요. 설치 탭에서 SideInstaller를 고르고 **설치**를 탭하세요. 처음에는 iPhone이 자신과 페어링합니다: **페어링 시작**을 탭하고(Picture in Picture가 siboot을 계속 실행하며 코드를 표시합니다), **설정 › 개인정보 보호 및 보안 › 개발자 모드**를 열어 맨 아래로 스크롤한 뒤 **siboot으로 페어링**을 탭하고 암호와 6자리 코드를 입력하세요. 설정에 페어링되었다고 표시되면 a-Shell로 돌아오세요(나중 실행은 저장된 페어링을 사용합니다). 그다음 Apple 계정의 이메일, 암호, 인증 코드를 입력하세요. 처음에는 **설정 › 일반 › VPN 및 기기 관리**에서 Apple 계정을 신뢰하세요. siboot이 작동하는 동안 a-Shell을 열어 두세요. 이후에는 그냥 `siboot`을 입력하면 됩니다.
+4. **SideInstaller를 여세요.** LocalDevVPN이 연결된 상태에서 Apple 계정으로 로그인하고 **SideStore 설치** 또는 **SideStore + LiveContainer 설치**를 탭하세요.
 
-   ```sh
-   ./siboot-pair.wasm
-   ```
+### 레거시: 기업 인증서
 
-4. **설정 › 개인정보 보호 및 보안 › 개발자 모드**를 열고 맨 아래로 스크롤한 뒤 **siboot과 페어링**을 탭하고, 암호와 rootshell이 표시하는 코드를 입력하세요.
-5. **rootshell을 실행한 상태로 두세요** — 닫지 마세요.
-
-#### 3단계 — Open Minis에서 설치
-
-1. **LocalDevVPN**을 연결하세요.
-2. **Open Minis**에서 오른쪽 위의 콘솔 아이콘을 탭한 다음 **Shell Terminal**을 탭하세요.
-3. 다음을 실행하세요:
-
-   ```sh
-   wget -qO- https://raw.githubusercontent.com/FrizzleM/siboot/main/minis/install.sh | sh
-   ```
-
-4. rootshell이 표시하는 전송 코드를 입력하세요. **처음 한 번만** 필요하며, 그 이후에는 siboot이 저장한 페어링 파일을 사용합니다.
-5. Apple 계정의 **이메일**, **암호**, **인증 코드**를 입력하세요.
-6. 완료되었다고 표시될 때까지 **Minis를 열어 두세요**. 처음에는 **설정 › 일반 › VPN 및 기기 관리**에서 Apple 계정을 신뢰하세요.
-
-#### 4단계 — SideInstaller 열기
-
-**LocalDevVPN이 연결된 상태에서** Apple 계정으로 로그인하고 **SideStore 설치** 또는 **SideStore + LiveContainer 설치**를 탭하세요. 끝입니다.
-
-> **페어링 후:** Open Minis에서 `siboot developer-mode`를 실행하면 iPhone이 설정에 개발자 모드 스위치를 표시하도록 요청하며, `--turn-on`을 추가하면 켜집니다. 자세한 내용은 [관련 문서](https://github.com/FrizzleM/siboot/blob/main/minis/README.md#developer-mode)를 참고하세요.
-
-### 방법 B — 기업 인증서 (구버전 iOS)
-
-iOS 27 이전 버전이거나 siboot이 작동하지 않는 경우, [sideinstaller.net/#legacy](https://sideinstaller.net/#legacy)의 기업 인증서 중 하나로 SideInstaller를 설치한 뒤 위의 **4단계**부터 진행하세요. (구버전에서는 페어링 파일도 필요합니다 — [호환성](#호환성) 참고.)
+iOS 27 이전 버전이거나 siboot이 작동하지 않는 경우, 대신 [sideinstaller.net/#legacy](https://sideinstaller.net/#legacy)의 기업 인증서 중 하나로 SideInstaller를 설치한 뒤 4단계부터 계속 진행하세요.
 
 ### 링크
 
-SideInstaller는 세 가지 종류의 `sideinstaller://` 링크를 열며, 어떤 링크든 실행하기 전에 확인을 요청합니다:
+SideInstaller는 세 가지 종류의 `sideinstaller://` 링크를 열며, 어느 것이든 실행하기 전에 확인을 요청합니다:
 
-| 링크 | 동작 |
-| --- | --- |
-| `sideinstaller://install?url=<percent-encoded https link to an .ipa>` | IPA를 사용자 지정 .ipa로 다운로드해 설치합니다. 웹사이트에서 한 번의 탭으로 설치할 때 사용합니다. |
-| `sideinstaller://pairingFile?data=<base64 pairing file>` | 페어링 파일을 가져옵니다. `sidestore://pairing?urlname=sideinstaller`로 요청하면 SideStore가 페어링 파일을 돌려보냅니다. 페어링 파일 카드의 **SideStore에서 가져오기**가 바로 이 동작을 합니다. |
-| `sideinstaller://certificate?data=<base64 PKCS#12>&password=<password>` | Apple이 해당 인증서를 Apple ID의 인증서 목록에 표시하면, 이후부터 SideInstaller가 그 인증서로 서명하도록 합니다. |
+- `sideinstaller://install?url=<percent-encoded https link to an .ipa>`는 IPA를 사용자 지정 .ipa로 다운로드해 설치합니다. 웹사이트에서 한 번의 탭으로 설치할 때 사용합니다.
+- `sideinstaller://pairingFile?data=<base64 pairing file>`는 페어링 파일을 가져옵니다. `sidestore://pairing?urlname=sideinstaller`로 요청하면 SideStore가 페어링 파일을 돌려보내며, 페어링 파일 카드의 **SideStore에서 가져오기**가 바로 이 동작입니다.
+- `sideinstaller://certificate?data=<base64 PKCS#12>&password=<password>`는 Apple이 Apple ID의 인증서 목록에 그 인증서를 표시하면, 이후부터 SideInstaller가 그 인증서로 서명하도록 합니다. **SideStore의 인증서 사용**("인증서가 이미 있습니다" 팝업 및 인증서 페이지)은 퍼센트 인코딩된 `sidestore://certificate?callback_template=sideinstaller://certificate?data=$(BASE64_CERT)&password=$(PASSWORD)`로 SideStore에 자체 인증서를 요청하므로, 무료 Apple ID의 인증서 하나로 두 앱 모두 서명할 수 있습니다. 이 응답 링크만 다시 확인을 요청하지 않습니다. SideStore가 방금 내보낼지 물었기 때문입니다.
 
-**SideStore의 인증서 사용**("인증서가 이미 있습니다" 팝업과 인증서 페이지)은 다음과 같이 SideStore에 자체 인증서를 요청합니다: `sidestore://certificate?callback_template=sideinstaller://certificate?data=$(BASE64_CERT)&password=$(PASSWORD)` (퍼센트 인코딩). 따라서 무료 Apple ID의 인증서 하나로 두 앱 모두 서명할 수 있습니다. 이 응답 링크만 다시 확인을 요청하지 않습니다. SideStore가 방금 내보낼지 물었기 때문입니다.
-
-Discord와 대부분의 채팅 앱은 `https://` 링크만 탭할 수 있으므로, 설치 링크를 올리려면 `https://sideinstaller.net/open.html?url=<percent-encoded https link to an .ipa>`를 사용하세요. 이 페이지는 IPA의 다운로드 출처를 보여 주고 `sideinstaller://install`로 전달하며, iOS가 앱을 자동으로 열지 않을 때 누를 수 있는 버튼도 있습니다.
+Discord와 대부분의 채팅 앱은 `https://` 링크만 탭할 수 있으므로 거기에 설치 링크를 올리려면 `https://sideinstaller.net/open.html?url=<percent-encoded https link to an .ipa>`를 사용하세요. 이 페이지는 IPA를 어디서 다운로드하는지 보여 주고 `sideinstaller://install`로 넘겨 주며, iOS가 앱을 자동으로 열지 않을 때 누를 수 있는 버튼도 제공합니다.
 
 ### 단축어
 
@@ -163,25 +91,26 @@ SideInstaller의 도구는 단축어 앱의 동작이므로 단축어, 자동화
 
 나머지 동작은 앱 자체 화면과 마찬가지로 LocalDevVPN을 통해 백그라운드에서 실행되므로 터널이 연결되어 있어야 합니다. 먼저 연결하세요(단축어의 Set VPN 동작으로 가능). 또는 **필요할 때 LocalDevVPN 시작**을 켜면 동작이 SideInstaller로 이동해 연결을 요청합니다. 단축어로 설정한 위치는 Reset Location을 누를 때까지 유지됩니다. 앱에서 위치를 설정할 때처럼 SideInstaller가 백그라운드에서 계속 실행되며 위치를 유지합니다. Siri는 "Spoof my location to *saved place* with SideInstaller", "Reset my location with SideInstaller", "Refresh my apps with SideInstaller"를 인식합니다. 동작 이름은 영어이고, 실행할 때 표시되는 문구는 SideInstaller의 언어입니다.
 
+
 ## 호환성
 
 | iOS | 호환되나요? |
 | --- | --- |
-| 27 이상 | ✅ 예 — siboot을 사용하면 PC가 필요 없습니다 |
-| 26.4 – 26.7 | ⚠️ 예, 하지만 [원격 페어링 파일이 필요](#ios-264에서-26x까지-원격-페어링-파일)하며 PC가 필요합니다 |
-| 17.4 – 26.3 | ⚠️ 예, 하지만 [페어링 파일이 필요](https://docs.sidestore.io/docs/advanced/alternative#pairing)하며 PC가 필요합니다 |
-| 17.4 미만 | ❌ 아니요 |
+| 27+ | ✅ 예 |
+| 26.4 - 26.7 | ⚠️ 예, 하지만 [원격 페어링 파일이 필요](#ios-264에서-26x까지-원격-페어링-파일)하며 PC가 필요합니다 |
+| 17.4 - 26.3 | ⚠️ 예, 하지만 [페어링 파일이 필요](https://docs.sidestore.io/docs/advanced/alternative#pairing)하며 PC가 필요합니다 |
+| <17.4 | ❌ 아니요 |
 
 ### iOS 26.4에서 26.x까지: 원격 페어링 파일
 
-iOS 26.4부터 iPhone은 lockdown 페어링 파일(jitterbugpair, `pymobiledevice3 lockdown pair` 또는 idevice_pair의 **Lockdown**으로 만든 파일)이 LocalDevVPN을 통해 연결되자마자 연결을 끊습니다. 따라서 아무리 새로 만들어도 iPhone에서 사용할 수 없습니다. 원격 페어링(RPPairing) 파일은 계속 작동합니다:
+iOS 26.4부터 iPhone은 lockdown 페어링 파일(jitterbugpair, `pymobiledevice3 lockdown pair` 또는 idevice_pair의 **Lockdown**으로 만든 파일)을 LocalDevVPN을 통해 연결하는 순간 연결을 끊습니다. 그래서 새로 만들어도 iPhone에서 더 이상 사용할 수 없습니다. 원격 페어링(RPPairing) 파일은 여전히 작동합니다:
 
 1. Mac, Windows PC 또는 Linux 컴퓨터에서 [idevice_pair](https://github.com/jkcoxson/idevice_pair/releases/latest)를 열고 iPhone을 연결하세요. 요청이 표시되면 **Trust**를 탭하세요.
 2. iPhone을 선택하고 **Remote pairing**을 고른 다음 **Create**를 클릭하세요. 완료될 때까지 iPhone의 잠금을 해제한 상태로 두세요.
 3. **Save to file…**을 클릭하고 AirDrop, iCloud Drive 또는 케이블로 iPhone에 파일을 보내세요.
 4. SideInstaller에서 **페어링 파일 가져오기**(또는 **교체**)를 탭한 뒤 해당 파일을 선택하세요.
 
-[iLoader](https://github.com/nab138/iloader)에서 내보낸 페어링 파일(**Manage Pairing File** › **Export**)도 두 종류를 모두 포함하고 있으며 작동합니다.
+[iLoader](https://github.com/nab138/iloader)에서 내보낸 페어링 파일(**Manage Pairing File** › **Export**)은 두 종류를 모두 포함하고 있으며 그대로 작동합니다.
 
 ## SideInstaller는 안전한가요?
 
@@ -209,7 +138,7 @@ SideInstaller는 안전과 개인정보 보호를 염두에 두고 만들었습�
 
 서명된 빌드와 설치 페이지는 [FrizzleM/SideInstaller-Signed](https://github.com/FrizzleM/SideInstaller-Signed)에 있습니다: 이 저장소는 각 릴리즈의 IPA를 모든 인증서로 서명하고 서명된 IPA를 자체 릴리즈에 첨부하며 [sideinstaller.net](https://sideinstaller.net/)을 배포합니다. 두 저장소 모두 IPA를 커밋하지 않습니다.
 
-[iPhone 자체에서 SideInstaller를 설치하는](#사용-방법) siboot은 [FrizzleM/siboot](https://github.com/FrizzleM/siboot)에 있습니다. 이 저장소에 포함된 crates와 rust-core의 `apple_session.rs`, `error_text.rs`를 특정 커밋에 고정된 서브모듈을 통해 빌드하므로, 여기서 변경한 내용은 그 고정 커밋이 움직일 때만 siboot에 반영됩니다.
+[iPhone 자체에서 SideInstaller를 설치하는](#사용-방법) siboot은 [FrizzleM/siboot](https://github.com/FrizzleM/siboot)에 있습니다. 2.0.0 이후 a-Shell용 Python 프로그램이며 자체 엔진을 사용하므로, 여기서 변경한 내용이 siboot에 반영되지는 않습니다. 단종된 rootshell 빌드는 이 저장소에 포함된 크레이트를 하나의 커밋에 고정된 서브모듈을 통해 컴파일했습니다.
 
 ## 기여하기
 
