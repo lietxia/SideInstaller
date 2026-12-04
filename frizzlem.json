@@ -10,18 +10,18 @@
       "iconURL": "https://raw.githubusercontent.com/FrizzleM/SideInstaller/main/ios-app/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png",
       "subtitle": "An an app that installs Sidestore on iOS 27, fully on-device",
       "localizedDescription": "Install SideStore and LiveContainer directly on your iPhone. No PC required.",
-      "version": "2.2.0",
-      "versionDate": "2026-11-24T07:55:43Z",
-      "versionDescription": "# Added\n\n* JIT. Please keep SideInstaller in the background to keep JIT running\n* Sources. Add an AltStore-format source as an https link, an altstore:// or sidestore:// link, or a .json file. Thanks to @TinusTK (#143).\n* Shortcuts actions, such as location spoofing, app installing and app refreshing.\n* Pairing compatibility with ARMSX3\n\n\n# Fixed\n\n* Sign-in reports a current Mac again. 2.1.1 signed in as a Mac on macOS 10.15.7. Apple sometimes answers that Mac with a text-message code it never sends, or with -22410 or -23782. SideInstaller now signs in as the macOS 26.6 Mac it used up to 2.1.0, spelled \\\"Mac OS X\\\", and that Mac gets the code on trusted devices. The first sign-in with a password makes a new anisette identity, so Apple may ask for a code one more time.\n* SideStore gets client info Apple lets through. Since 20 November Apple has answered SideStore's default client info with HTTP 503 (SideStore #1745). After installing SideStore, SideInstaller now sets it to the same Mac, spelled \\\"Mac OS X\\\". If SideStore then fails with -22410, open its Settings › User Customizations, tick \\\"Keep header customizations\\\" and tap Reset adi.pb.",
-      "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.2.0/SideInstaller.ipa",
-      "size": 11642855,
+      "version": "2.4.1",
+      "versionDate": "2026-12-04T08:36:13Z",
+      "versionDescription": "## v2.4.1 fixes\n\n- Signing in works with an Apple ID typed with a capital letter (Name@icloud.com used to fail as a wrong password).\n- Every custom IPA is kept, one per app, so My apps and Shortcuts can refresh all your custom apps, not only the last one imported (#192, #194). Settings › Downloaded IPAs lists them.\n- SideInstaller shows in My apps after it installs itself (#194).\n- Apps that carry an Apple Watch app install without deleting its folder by hand, and so do IPAs zipped on a Mac (`._` files).\n- The Device IP set under Settings › Advanced is kept between launches, for example a reflector's over Tailscale (#198).\n\n## siboot 2.1.0\n\n- `siboot refresh` refreshes the apps siboot installed, so a Shortcut can keep them going ([how](https://github.com/FrizzleM/siboot/tree/main/ashell#refreshing-from-shortcuts)).\n- Pairing recovers after the Picture in Picture was closed, and the pairing popup lists what to check when \"Pair with siboot\" doesn't show.\n- Apps that carry an Apple Watch app install, as in SideInstaller.",
+      "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.4.1/SideInstaller.ipa",
+      "size": 11996821,
       "versions": [
         {
-          "version": "2.2.0",
-          "date": "2026-11-24T07:55:43Z",
-          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.2.0/SideInstaller.ipa",
-          "localizedDescription": "# Added\n\n* JIT. Please keep SideInstaller in the background to keep JIT running\n* Sources. Add an AltStore-format source as an https link, an altstore:// or sidestore:// link, or a .json file. Thanks to @TinusTK (#143).\n* Shortcuts actions, such as location spoofing, app installing and app refreshing.\n* Pairing compatibility with ARMSX3\n\n\n# Fixed\n\n* Sign-in reports a current Mac again. 2.1.1 signed in as a Mac on macOS 10.15.7. Apple sometimes answers that Mac with a text-message code it never sends, or with -22410 or -23782. SideInstaller now signs in as the macOS 26.6 Mac it used up to 2.1.0, spelled \\\"Mac OS X\\\", and that Mac gets the code on trusted devices. The first sign-in with a password makes a new anisette identity, so Apple may ask for a code one more time.\n* SideStore gets client info Apple lets through. Since 20 November Apple has answered SideStore's default client info with HTTP 503 (SideStore #1745). After installing SideStore, SideInstaller now sets it to the same Mac, spelled \\\"Mac OS X\\\". If SideStore then fails with -22410, open its Settings › User Customizations, tick \\\"Keep header customizations\\\" and tap Reset adi.pb.",
-          "size": 11642855
+          "version": "2.4.1",
+          "date": "2026-12-04T08:36:13Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.4.1/SideInstaller.ipa",
+          "localizedDescription": "## v2.4.1 fixes\n\n- Signing in works with an Apple ID typed with a capital letter (Name@icloud.com used to fail as a wrong password).\n- Every custom IPA is kept, one per app, so My apps and Shortcuts can refresh all your custom apps, not only the last one imported (#192, #194). Settings › Downloaded IPAs lists them.\n- SideInstaller shows in My apps after it installs itself (#194).\n- Apps that carry an Apple Watch app install without deleting its folder by hand, and so do IPAs zipped on a Mac (`._` files).\n- The Device IP set under Settings › Advanced is kept between launches, for example a reflector's over Tailscale (#198).\n\n## siboot 2.1.0\n\n- `siboot refresh` refreshes the apps siboot installed, so a Shortcut can keep them going ([how](https://github.com/FrizzleM/siboot/tree/main/ashell#refreshing-from-shortcuts)).\n- Pairing recovers after the Picture in Picture was closed, and the pairing popup lists what to check when \"Pair with siboot\" doesn't show.\n- Apps that carry an Apple Watch app install, as in SideInstaller.",
+          "size": 11996821
         }
       ]
     },
@@ -32,18 +32,18 @@
       "iconURL": "https://raw.githubusercontent.com/FrizzleM/Nightflix/main/NightFlix/Assets.xcassets/AppIcon.appiconset/AppIcon-Light.png",
       "subtitle": "An iOS movie and series streaming app",
       "localizedDescription": "New here? Read the wiki",
-      "version": "3.0.0",
-      "versionDate": "2026-11-19T12:39:30Z",
-      "versionDescription": "Nightflix 3.0 is a complete redesign.\n\n- New Netflix-style interface: Home with Series / Films / Categories filters, a featured title, Top 10 rows, Continue Watching and \"Because You Watched\" rows\n- New & Hot tab: Coming Soon with release reminders, Everyone's Watching, and today's Top 10 series and films\n- My Nightflix tab: Continue Watching, My List, titles you've rated, reminders and recently watched\n- Tap a title for a quick preview, or open its full page with episodes, More Like This and trailers\n- Search also finds titles by actor\n- New built-in player (VidFast) with resume and episode autoplay\n- The player opens in landscape and plays sound even with the silent switch on",
-      "downloadURL": "https://github.com/FrizzleM/Nightflix/releases/download/v3.0.0/Nightflix.ipa",
-      "size": 6293121,
+      "version": "3.0.1",
+      "versionDate": "2026-11-27T10:15:25Z",
+      "versionDescription": "- Fixes player buttons (fullscreen, settings, skip) that often did not respond to taps. Ad scripts on the player page were swallowing every tap; they can no longer block the player's controls.\n- Note: when the player's controls have hidden themselves, the first tap only brings them back, as in Safari.",
+      "downloadURL": "https://github.com/FrizzleM/Nightflix/releases/download/v3.0.1/Nightflix.ipa",
+      "size": 6318722,
       "versions": [
         {
-          "version": "3.0.0",
-          "date": "2026-11-19T12:39:30Z",
-          "downloadURL": "https://github.com/FrizzleM/Nightflix/releases/download/v3.0.0/Nightflix.ipa",
-          "localizedDescription": "Nightflix 3.0 is a complete redesign.\n\n- New Netflix-style interface: Home with Series / Films / Categories filters, a featured title, Top 10 rows, Continue Watching and \"Because You Watched\" rows\n- New & Hot tab: Coming Soon with release reminders, Everyone's Watching, and today's Top 10 series and films\n- My Nightflix tab: Continue Watching, My List, titles you've rated, reminders and recently watched\n- Tap a title for a quick preview, or open its full page with episodes, More Like This and trailers\n- Search also finds titles by actor\n- New built-in player (VidFast) with resume and episode autoplay\n- The player opens in landscape and plays sound even with the silent switch on",
-          "size": 6293121
+          "version": "3.0.1",
+          "date": "2026-11-27T10:15:25Z",
+          "downloadURL": "https://github.com/FrizzleM/Nightflix/releases/download/v3.0.1/Nightflix.ipa",
+          "localizedDescription": "- Fixes player buttons (fullscreen, settings, skip) that often did not respond to taps. Ad scripts on the player page were swallowing every tap; they can no longer block the player's controls.\n- Note: when the player's controls have hidden themselves, the first tap only brings them back, as in Safari.",
+          "size": 6318722
         }
       ],
       "screenshotURLs": [

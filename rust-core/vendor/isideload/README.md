@@ -812,6 +812,21 @@ an install on an iPhone, and whether iOS runs an ExtensionKit extension signed
 with the main app's profile and entitlements, the arrangement `PlugIns/`
 extensions get (changes 1 and 12).
 
+**16. `src/sideload/application.rs` — leave out the Apple Watch app and
+AppleDouble files.**
+
+`Bundle::new` collects `Frameworks/`, `PlugIns/` and `Extensions/`, never
+`Watch/`, so an app carrying an Apple Watch app kept it as it came, signed by
+someone else, and the install failed; on Discord (2026-12-01) the way round was
+to unzip the IPA and delete `Watch/` by hand. `Application::new` now deletes
+`Watch/` from the copy it extracts from an IPA, and every
+AppleDouble file (`._name`, starting `00 05 16 07`) that macOS added when it
+zipped the IPA: Nightflix's newest IPA has one beside its app, the only change
+from the version that installs. A `._` file that isn't AppleDouble stays, and
+an app given as a folder is left as it is. Tested by
+`leaves_out_the_watch_app_and_apple_double_files`. Upstream `main` (`a0742ec`,
+2026-12-03) still keeps `Watch/`.
+
 ## Re-vendoring
 
 Upstream's `sign_app` and `install_app` take `increased_memory_limit: bool`, and
@@ -839,7 +854,11 @@ closed because Dadoum fixed it in the Tangled repository instead; crates.io
 still has only 0.1.0 (checked 2026-11-09).
 
 A re-vendor has to keep change 15 too, unless upstream gates those uses itself,
-or `rust-core/Cargo.toml` has to turn `install` back on.
+or `rust-core/Cargo.toml` has to turn `install` back on. Upstream pull request
+nab138/isideload#33 (opened 2026-11-09 from FrizzleM's fork) does that on top of
+`326e562`, where `sideloader.rs` also imports `DevicesApi` only for
+`install_app`, so that is gated too. On that base the check without `install`
+needs `--features tokio-mt,fs-storage`.
 
 Change 2 is upstream on the `apple-codesign-quick` branch at `f6a4d5d` (what
 iLoader 2.3.3 pins) but was not on `main` (`b6d1113`) as of 2026-09-13. A

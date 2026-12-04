@@ -422,6 +422,9 @@ final class SideloadedAppsManager: ObservableObject {
         guard !didAutoLoad, !hasLoaded, !isWorking else { return }
         engine.refreshNetworkStatus()
         guard engine.vpnConnected else { return }
+        // On mobile data alone reading the device needs Mobile Data Mode,
+        // which only asks when the user taps Load, unless its tunnel is open.
+        guard !NetworkStatus.links().mobileDataOnly || MobileDataMode.shared.mayHaveOpenTunnel else { return }
         didAutoLoad = true
         load(quiet: true)
     }
@@ -434,7 +437,15 @@ final class SideloadedAppsManager: ObservableObject {
         if !quiet { engine.log("=== Sideloaded apps: reading the device ===") }
         Task {
             do {
-                try await performLoad()
+                // Only what the user asked for offers Mobile Data Mode.
+                if quiet {
+                    // Even after a refresh, which is an action of its own.
+                    try await MobileDataMode.quietly { try await performLoad() }
+                } else {
+                    try await MobileDataMode.shared.run(.apps) { try await performLoad() }
+                }
+            } catch is CancellationError {
+                // Mobile Data Mode's popup was closed: nothing to report.
             } catch {
                 let message = Self.text(for: error)
                 if quiet {
@@ -459,6 +470,10 @@ final class SideloadedAppsManager: ObservableObject {
         let matched = ProfileMatcher.match(apps: apps, profiles: profiles)
         entries = matched.entries
         unmatched = matched.unmatched
+        // What SideInstaller installed and is gone is forgotten.
+        let onDevice = Set(inventory.apps.compactMap { $0["CFBundleIdentifier"] as? String })
+        if !onDevice.isEmpty { InstalledAppsLedger.keep(onDevice) }
+        recorded = InstalledAppsLedger.installed()
         await rebuildRefreshable()
         hasLoaded = true
         lastRefreshed = Date()
@@ -470,12 +485,61 @@ final class SideloadedAppsManager: ObservableObject {
     /// Re-signs and reinstalls every refreshable app, one at a time (they share
     /// one device link and signing queue, and Apple's API is rate-limited).
     func refreshAll() {
-        guard !isRefreshing, !isWorking, !refreshable.isEmpty else { return }
+        refresh(refreshable)
+    }
+
+    /// Refreshes `selected`, unless a load, a refresh or an install runs.
+    private func refresh(_ selected: [RefreshJob]) {
+        guard !isRefreshing, !isWorking, !selected.isEmpty else { return }
         guard !engine.isRunning else {
             lastError = ErrorHelp.explained(L("An install is already running. Wait for it to finish, then refresh."))
             return
         }
-        startRefresh(refreshable, showsFailure: true)
+        startRefresh(selected, showsFailure: true)
+    }
+
+    // MARK: - My apps
+
+    /// The bundle IDs SideInstaller recorded installing, as of the last read.
+    @Published private(set) var recorded: Set<String> = []
+
+    /// The listed apps SideInstaller installed, for the My apps tab.
+    var mine: [SideloadedAppStatus] {
+        MyApps.select(entries, recorded: recorded, refreshable: refreshable)
+    }
+
+    /// The refresh jobs for `mine`.
+    var mineRefreshable: [RefreshJob] {
+        let ids = Set(mine.map(\.id))
+        return refreshable.filter { ids.contains($0.bundleID) }
+    }
+
+    /// The job that refreshes `bundleID`, when there's an IPA to refresh it from.
+    func job(for bundleID: String) -> RefreshJob? {
+        refreshable.first { $0.bundleID == bundleID }
+    }
+
+    /// My apps' Refresh all.
+    func refreshMine() {
+        refresh(mineRefreshable)
+    }
+
+    /// My apps' Refresh on one app.
+    func refresh(bundleID: String) {
+        refresh(job(for: bundleID).map { [$0] } ?? [])
+    }
+
+    /// The read when the My apps tab shows: the first time, as `autoLoad`,
+    /// and again once SideInstaller has installed an app the last read
+    /// didn't have, so the new app is listed.
+    func autoLoadMine() {
+        guard hasLoaded else { return autoLoad() }
+        guard !isWorking, !isRefreshing,
+              !InstalledAppsLedger.installed().isSubset(of: recorded) else { return }
+        engine.refreshNetworkStatus()
+        guard engine.vpnConnected,
+              !NetworkStatus.links().mobileDataOnly || MobileDataMode.shared.mayHaveOpenTunnel else { return }
+        load(quiet: true)
     }
 
     /// Refreshes `selected` in the background, as the page lists them. A run
@@ -490,59 +554,67 @@ final class SideloadedAppsManager: ObservableObject {
         engine.log("=== Refresh all: \(jobs.count) app(s) ===")
 
         let task = Task { () -> RefreshOutcome in
-            defer {
-                isRefreshing = false
-                refreshStatus = nil
-                refreshTask = nil
-            }
-            do {
-                try await engine.prepareRefresh()
-            } catch {
-                let message = Self.text(for: error)
-                if showsFailure { lastError = message }
-                engine.log("⛔️ Refresh all: \(message)")
-                jobs = []
-                return RefreshOutcome(failure: message)
-            }
-
-            var refreshed = 0
-            for index in jobs.indices {
-                // Cancellation is checked between apps; signing and installing
-                // can't be interrupted midway.
-                if Task.isCancelled { break }
-                let job = jobs[index]
-                // Skip apps signed by a different team: the new bundle ID would
-                // install a second copy instead of replacing the app.
-                if let team = engine.signingTeamID, let installed = job.teamID, installed != team {
-                    jobs[index].state = .failed(
-                        L("Signed by team %@, not the one you're signed in as — refreshing it here would install a second copy.", installed))
-                    continue
+            // The whole refresh is one action for Mobile Data Mode, which
+            // keeps the tunnel it opens for every app.
+            await MobileDataMode.shared.run(.refresh) { () -> RefreshOutcome in
+                defer {
+                    isRefreshing = false
+                    refreshStatus = nil
+                    refreshTask = nil
                 }
-                jobs[index].state = .working
-                refreshStatus = L("Refreshing %@", job.name)
                 do {
-                    try await engine.refreshInstalledApp(named: job.name, ipaPath: job.ipa.path)
-                    jobs[index].state = .done
-                    refreshed += 1
+                    try await engine.prepareRefresh()
+                } catch is CancellationError {
+                    engine.log("Refresh all: stopped before it began.")
+                    jobs = []
+                    return RefreshOutcome(failure: L("Nothing was refreshed."))
                 } catch {
                     let message = Self.text(for: error)
-                    jobs[index].state = .failed(message)
-                    engine.log("⛔️ Refresh \(job.name): \(message)")
+                    if showsFailure { lastError = message }
+                    engine.log("⛔️ Refresh all: \(message)")
+                    jobs = []
+                    return RefreshOutcome(failure: message)
                 }
-            }
 
-            refreshSummary = jobs.count == 1
-                ? (refreshed == 1 ? L("Refreshed. Its seven days start again now.")
-                                  : L("Nothing was refreshed."))
-                : L("Refreshed %d of %d apps.", refreshed, jobs.count)
-            engine.log("Refresh all finished: \(refreshed)/\(jobs.count) refreshed.")
-            let outcome = RefreshOutcome(jobs: jobs)
-            // Read the device again, so the days on screen are the new ones.
-            if refreshed > 0 {
-                isRefreshing = false        // `load` won't run while a refresh holds the link
-                load(quiet: true)
+                var refreshed = 0
+                for index in jobs.indices {
+                    // Cancellation is checked between apps; signing and installing
+                    // can't be interrupted midway.
+                    if Task.isCancelled { break }
+                    let job = jobs[index]
+                    // Skip apps signed by a different team: the new bundle ID would
+                    // install a second copy instead of replacing the app.
+                    if let team = engine.signingTeamID, let installed = job.teamID, installed != team {
+                        jobs[index].state = .failed(
+                            L("Signed by team %@, not the one you're signed in as — refreshing it here would install a second copy.", installed))
+                        continue
+                    }
+                    jobs[index].state = .working
+                    refreshStatus = L("Refreshing %@", job.name)
+                    do {
+                        try await engine.refreshInstalledApp(named: job.name, ipaPath: job.ipa.path)
+                        jobs[index].state = .done
+                        refreshed += 1
+                    } catch {
+                        let message = Self.text(for: error)
+                        jobs[index].state = .failed(message)
+                        engine.log("⛔️ Refresh \(job.name): \(message)")
+                    }
+                }
+
+                refreshSummary = jobs.count == 1
+                    ? (refreshed == 1 ? L("Refreshed. Its seven days start again now.")
+                                      : L("Nothing was refreshed."))
+                    : L("Refreshed %d of %d apps.", refreshed, jobs.count)
+                engine.log("Refresh all finished: \(refreshed)/\(jobs.count) refreshed.")
+                let outcome = RefreshOutcome(jobs: jobs)
+                // Read the device again, so the days on screen are the new ones.
+                if refreshed > 0 {
+                    isRefreshing = false        // `load` won't run while a refresh holds the link
+                    load(quiet: true)
+                }
+                return outcome
             }
-            return outcome
         }
         refreshTask = task
         return task
@@ -557,7 +629,7 @@ final class SideloadedAppsManager: ObservableObject {
         isWorking = true
         defer { isWorking = false }
         lastError = nil
-        try await performLoad()
+        try await MobileDataMode.shared.run(.apps) { try await performLoad() }
     }
 
     /// Reads the device afresh, then refreshes the refreshable apps whose

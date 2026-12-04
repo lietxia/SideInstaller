@@ -2,9 +2,53 @@
 
 All notable changes to SideInstaller are documented here.
 
-## Unreleased
+## 2.4.1
+
+### Fixed
+- **An Apple ID with a capital letter signs in.** Apple's sign-in proof is made from the email as
+  Apple keeps it, in lower case, so `Name@icloud.com`, as autofill or the Shift key types it, was
+  turned down as a wrong password. The email now goes to Apple in lower case wherever SideInstaller
+  signs in (installs, certificates, entitlements, Side by Side), and a sign-in saved under the
+  capitals keeps its session and signing key.
+- **Every custom IPA stays** (#192, #194). Importing a custom IPA deleted the one before it, so
+  only the last custom app could be refreshed, from My apps or a Shortcut, and an app My apps
+  found by its IPA dropped out of the list. Each app now keeps its own: an import replaces only an
+  earlier one of the same app, and Settings › Downloaded IPAs lists them, to delete one by one.
+  Custom .ipa on the Install tab still installs the one imported last.
+- **SideInstaller shows in My apps after installing itself** (#194). iOS closes SideInstaller as it
+  replaces it, which came before it noted the install; it now notes it first.
+- **Apps that carry an Apple Watch app install.** The Watch app went along unsigned for your team,
+  still naming the app's old bundle ID, and such apps installed only once its folder was deleted
+  by hand. It's now left out, and so are the AppleDouble (`._`) files macOS adds to an IPA it zips.
+- **Device IP is kept** (#198). One typed under Settings › Advanced, such as a reflector's over
+  Tailscale, went back to 10.7.0.1 at the next launch; it now stays until you change it.
+
+## 2.4.0
 
 ### Added
+- **My apps.** A tab of its own, between Install and Tools, with the apps SideInstaller installed
+  that are still on this iPhone: each with its icon, version and how long it has left, and a
+  **Refresh** button that signs it again from the IPA SideInstaller kept, so its seven days start
+  over whenever you like. **Refresh all** does every one. SideInstaller now notes each app it
+  installs; the ones it installed before this version are found by the IPA it still holds for
+  them. Tools › Sideloaded apps still lists every sideloaded app, whoever installed it.
+
+## 2.3.0
+
+### Added
+- **Release notes in the app** (#173). About › Release notes, and "What's new" on the update
+  banner, show what changed in each version, as written on its GitHub release, newest first. The
+  version you're on and any newer ones are marked, and each links to its release page.
+- **Mobile Data Mode (beta).** On mobile data without Wi-Fi, iOS refuses new connections from
+  LocalDevVPN. When something you start needs one, SideInstaller now asks whether to try Mobile
+  Data Mode, or to use Wi-Fi, the stable and safer way. In Mobile Data Mode it has you turn on
+  Airplane Mode while it connects, and off again before anything that needs the internet, and
+  keeps the connection it opened instead of opening a new one each time. It covers installs,
+  refreshes, pairing, Location spoofing, JIT, Sideloaded apps, crash logs, Developer Mode and
+  the Shortcuts actions, so testing can show where it works. An install that has to pair no longer
+  waits for Wi-Fi either: the "Wi-Fi required" card is gone. A refused connection on mobile data
+  says to turn on Airplane Mode, instead of saying to pair again or restart the iPhone after
+  seconds spent searching its other ports.
 - **Routes from more kinds of file.** Play a GPX route, and the Play GPX Route shortcut, also take
   KML (Google Earth and My Maps exports), GeoJSON, and JSON, CSV or plain text with a latitude and
   longitude on each line, the files StikDebug imports. A KML track's times play “As recorded”, as

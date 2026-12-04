@@ -4,10 +4,10 @@
 
 # SideInstaller
 
-**Install SideStore and LiveContainer directly on your iPhone — no PC required.**
+**Install SideStore and LiveContainer directly on your iPhone. No PC required.**
 
 [![Install](https://img.shields.io/badge/Install-SideInstaller-2ea44f?style=for-the-badge)](https://sideinstaller.net/)
-[![Version](https://img.shields.io/badge/version-2.2.0-2669ed?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.4.1-2669ed?style=for-the-badge)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-iOS-lightgrey?style=for-the-badge&logo=apple)](#requirements)
 [![License](https://img.shields.io/badge/license-Custom-orange?style=for-the-badge)](LICENSE.md)
 
@@ -32,7 +32,7 @@
 > app repo, or mirror, no matter how official it looks. Redistributing my builds without explicit consent is also prohibited by
 > the [license](LICENSE.md).
 >
-> There is a fake site called "sideinstaller.com". This site is **not legit**, and is likely providing malware. Please make sure
+> There is a fake site called “sideinstaller.com”. This site is **not legit**, and is likely providing malware. Please make sure
 > you only download from the **official sources** listed above.
 
 > [!NOTE]
@@ -42,25 +42,6 @@
 > https://sideinstaller.net/ — never from a fork, mirror, or rebuilt IPA.
 
 ---
-
-## On this page
-
-- [What it is](#what-it-is)
-- [Requirements](#requirements)
-- [How to use it](#how-to-use-it)
-  - [Method A — siboot (iOS 27+, no PC)](#method-a--siboot-ios-27-no-pc)
-  - [Method B — enterprise certificate (older iOS)](#method-b--enterprise-certificate-older-ios)
-  - [Links](#links)
-  - [Shortcuts](#shortcuts)
-- [Compatibility](#compatibility)
-  - [iOS 26.4 to 26.x: a remote pairing file](#ios-264-to-26x-a-remote-pairing-file)
-- [Is SideInstaller safe?](#is-sideinstaller-safe)
-- [Project layout](#project-layout)
-- [Contributing](#contributing)
-- [License](#license)
-
----
-
 ## What it is
 
 SideStore and LiveContainer are currently the best way to sideload on iOS. However, there's one big
@@ -82,107 +63,64 @@ anyone to read, audit, or contribute to, so you can see exactly what's running o
 
 ## Requirements
 
-Before you start, make sure you have:
+- An iPhone or iPad on iOS 27+ (iOS 17.4+ with a pairing file
+  made on a computer; from iOS 26.4, a [remote pairing one](#ios-264-to-26x-a-remote-pairing-file))
+- Wi-Fi (first time only)
+- Your Apple account credentials (not collected)
 
-- **An iPhone or iPad** on **iOS 27+** — on iOS 17.4+ with a pairing file made on a computer; from
-  iOS 26.4 a [remote pairing file](#ios-264-to-26x-a-remote-pairing-file) is needed. See the
-  [compatibility table](#compatibility).
-- **Wi-Fi** (first time only).
-- **Developer Mode** turned on (for the siboot method).
-- **Your Apple account credentials** — used only on-device to sign apps; never collected.
 
 ## How to use it
 
-There are two installation methods. Pick the one that matches your iOS version:
-
-| Your situation | Method | PC needed? |
-| --- | --- | --- |
-| iOS 27 or later | [Method A — siboot](#method-a--siboot-ios-27-no-pc) (recommended) | No |
-| iOS 17.4 – 26.7, or siboot doesn't work for you | [Method B — enterprise certificate](#method-b--enterprise-certificate-older-ios) | Yes, once |
-
-### Method A — siboot (iOS 27+, no PC)
-
 [siboot](https://github.com/FrizzleM/siboot) installs SideInstaller from the iPhone itself, signed
-with your own Apple account: no computer and no certificate. You need **iOS 27 or later**, **Wi-Fi**, and
-**Developer Mode on**. The website [sideinstaller.net](https://sideinstaller.net/) shows steps 1 to 3
-visually.
+with your own Apple account: no computer and no certificate. It's one command in a-Shell mini (or
+a-Shell), with LocalDevVPN connected. You need iOS 27 or later, Wi-Fi and Developer Mode on.
+[sideinstaller.net](https://sideinstaller.net/install.html) shows the same steps.
 
-#### Step 1 — Install three free apps
-
-Install all three from the App Store:
-
-- [rootshell](https://apps.apple.com/app/rootshell-local-terminal-ssh/id6755794662)
-- [Open Minis](https://apps.apple.com/app/id6759188481)
-- [LocalDevVPN](https://apps.apple.com/app/id6755608044)
-
-#### Step 2 — Pair in rootshell
-
-1. In rootshell, turn on **Settings › Location Diary Mode › Session Only**.
-2. Tap **Local Shell**, then **Open** at the top right.
-3. Run these commands **one line at a time**:
+1. **Get the apps.** Install [a-Shell mini](https://apps.apple.com/app/id1543537943) and
+   [LocalDevVPN](https://apps.apple.com/app/id6755608044), both free on the App Store. Full
+   [a-Shell](https://apps.apple.com/app/id1473805438) works too.
+2. **Turn on Developer Mode** in Settings › Privacy & Security › Developer Mode, then restart. Not
+   there yet? It appears once siboot is waiting to pair, so turn it on then.
+3. **Run siboot.** Connect LocalDevVPN, then open a-Shell mini, paste this and press Return:
 
    ```sh
-   curl -fsSLO https://raw.githubusercontent.com/FrizzleM/siboot/main/rootshell/bin/siboot-pair.wasm
+   curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh
    ```
 
-   ```sh
-   ifconfig en0 > ifconfig.txt
-   ```
+   It installs siboot and opens its page in a-Shell. Tap **Allow** when a-Shell asks for the local
+   network. Pick SideInstaller on the Install tab and tap **Install**. The first time, it pairs the
+   iPhone with itself: tap **Start pairing** (a Picture in Picture keeps siboot running and shows
+   the code), open **Settings › Privacy & Security › Developer Mode**, scroll to the bottom, tap
+   **Pair with siboot**, and enter your passcode and the 6-digit code. Go back to a-Shell once
+   Settings says it's paired (later runs use the saved pairing). Then enter your Apple account
+   email, password and verification code. The first time, trust your Apple account in **Settings ›
+   General › VPN & Device Management**. Keep a-Shell open while siboot works; later, just type
+   `siboot` in it.
+4. **Open SideInstaller.** With LocalDevVPN connected, log in with your Apple account and tap
+   **Install SideStore** or **Install SideStore + LiveContainer**.
 
-   ```sh
-   ./siboot-pair.wasm
-   ```
+### Legacy: enterprise certificates
 
-4. Open **Settings › Privacy & Security › Developer Mode**, scroll to the bottom, tap
-   **Pair with siboot**, then enter your passcode and the code rootshell shows.
-5. **Leave rootshell running** — don't close it.
-
-#### Step 3 — Install from Open Minis
-
-1. Connect **LocalDevVPN**.
-2. In **Open Minis**, tap the console icon at the top right, then **Shell Terminal**.
-3. Run:
-
-   ```sh
-   wget -qO- https://raw.githubusercontent.com/FrizzleM/siboot/main/minis/install.sh | sh
-   ```
-
-4. Enter the transfer code rootshell shows — **only the first time**; after that, siboot uses the pairing
-   file it saved.
-5. Enter your Apple account **email**, **password**, and **verification code**.
-6. **Keep Minis open** until it says it's done. The first time, trust your Apple account in
-   **Settings › General › VPN & Device Management**.
-
-#### Step 4 — Open SideInstaller
-
-With **LocalDevVPN connected**, log in with your Apple account and tap **Install SideStore** or
-**Install SideStore + LiveContainer**. Done.
-
-> **After pairing:** running `siboot developer-mode` in Open Minis asks the iPhone to show the Developer
-> Mode switch in Settings; add `--turn-on` to turn it on. See the
-> [details](https://github.com/FrizzleM/siboot/blob/main/minis/README.md#developer-mode).
-
-### Method B — enterprise certificate (older iOS)
-
-On iOS versions before 27, or if siboot doesn't work for you, install SideInstaller with one of the
-enterprise certificates at [sideinstaller.net/#legacy](https://sideinstaller.net/#legacy), then continue
-from **Step 4** above. (Older versions also need a pairing file — see [Compatibility](#compatibility).)
+Before iOS 27, or if siboot doesn't work for you, install SideInstaller with one of the enterprise
+certificates at [sideinstaller.net/#legacy](https://sideinstaller.net/#legacy) instead, then go on
+from step 4.
 
 ### Links
 
 SideInstaller opens three kinds of `sideinstaller://` link, and asks before acting on any of them:
 
-| Link | What it does |
-| --- | --- |
-| `sideinstaller://install?url=<percent-encoded https link to an .ipa>` | Downloads the IPA as the custom .ipa and installs it — for one-tap installs from a website. |
-| `sideinstaller://pairingFile?data=<base64 pairing file>` | Imports a pairing file. SideStore sends one back when asked with `sidestore://pairing?urlname=sideinstaller` — that's what **Get it from SideStore** on the Pairing file card does. |
-| `sideinstaller://certificate?data=<base64 PKCS#12>&password=<password>` | Makes SideInstaller sign with that certificate from then on, once Apple lists it among your Apple ID's certificates. |
-
-**Use SideStore's certificate** (on the "A certificate already exists" popup and the Certificates page)
-asks SideStore for its own with
-`sidestore://certificate?callback_template=sideinstaller://certificate?data=$(BASE64_CERT)&password=$(PASSWORD)`
-(percent-encoded), so a free Apple ID's one certificate serves both apps. That reply is the one link that
-doesn't ask again: SideStore has just asked whether to export it.
+- `sideinstaller://install?url=<percent-encoded https link to an .ipa>` downloads the IPA as the
+  custom .ipa and installs it, for one-tap installs from a website.
+- `sideinstaller://pairingFile?data=<base64 pairing file>` imports a pairing file. SideStore sends
+  one back when asked with `sidestore://pairing?urlname=sideinstaller`, which is what **Get it from
+  SideStore** on the Pairing file card does.
+- `sideinstaller://certificate?data=<base64 PKCS#12>&password=<password>` makes SideInstaller sign
+  with that certificate from then on, once Apple lists it among your Apple ID's certificates.
+  **Use SideStore's certificate** (on the “A certificate already exists” popup and the Certificates
+  page) asks SideStore for its own with
+  `sidestore://certificate?callback_template=sideinstaller://certificate?data=$(BASE64_CERT)&password=$(PASSWORD)`
+  (percent-encoded), so a free Apple ID's one certificate serves both apps. That reply is the one
+  link that doesn't ask again: SideStore has just asked whether to export it.
 
 Discord and most chat apps only make `https://` links tappable, so to post an install link there use
 `https://sideinstaller.net/open.html?url=<percent-encoded https link to an .ipa>`. That page shows
@@ -212,17 +150,18 @@ The others run in the background, over LocalDevVPN like the app's own pages, so 
 be up: connect it before them (Shortcuts' Set VPN action can), or turn on **Start LocalDevVPN when
 needed**, and the action asks to continue in SideInstaller to connect it. A location set from a
 shortcut stays set until Reset Location: SideInstaller keeps running in the background to hold it,
-as it does when you set one in the app. Siri knows "Spoof my location to *saved place* with
-SideInstaller", "Reset my location with SideInstaller" and "Refresh my apps with SideInstaller".
+as it does when you set one in the app. Siri knows “Spoof my location to *saved place* with
+SideInstaller”, “Reset my location with SideInstaller” and “Refresh my apps with SideInstaller”.
 The actions' names are in English; what they say when they run is in SideInstaller's language.
+
 
 ## Compatibility
 
 | iOS | Is it compatible? |
 | --- | --- |
-| 27+ | ✅ Yes — no PC needed with siboot |
-| 26.4 – 26.7 | ⚠️ Yes, but [a remote pairing file is needed](#ios-264-to-26x-a-remote-pairing-file), and that requires a PC |
-| 17.4 – 26.3 | ⚠️ Yes, but [a pairing file is needed](https://docs.sidestore.io/docs/advanced/alternative#pairing), and that requires a PC |
+| 27+ | ✅ Yes |
+| 26.4 - 26.7 | ⚠️ Yes, but [a remote pairing file is needed](#ios-264-to-26x-a-remote-pairing-file), and that requires a PC |
+| 17.4 - 26.3 | ⚠️ Yes, but [a pairing file is needed](https://docs.sidestore.io/docs/advanced/alternative#pairing), and that requires a PC |
 | <17.4 | ❌ No |
 
 ### iOS 26.4 to 26.x: a remote pairing file
@@ -242,13 +181,14 @@ file still works:
 A pairing file exported from [iLoader](https://github.com/nab138/iloader) (**Manage Pairing File** ›
 **Export**) holds both kinds and works too.
 
+
 ## Is SideInstaller safe?
 
 SideInstaller is built with safety and privacy in mind. The app is fully local and open source, which means
 anyone can inspect exactly what it does.
 
 **Your Apple credentials never leave your device.** They're used locally, only to sign and install your
-apps, and are never transmitted, logged, or collected in any way.
+  apps, and are never transmitted, logged, or collected in any way.
 
 **No server, no analytics, no account.** Nothing is collected and there's nothing to sign up for.
 
@@ -277,9 +217,9 @@ it signs each release's IPA with every certificate, attaches the signed IPAs to 
 deploys [sideinstaller.net](https://sideinstaller.net/). No IPA is ever committed to either repository.
 
 siboot, which installs SideInstaller [from the iPhone itself](#how-to-use-it),
-lives in [FrizzleM/siboot](https://github.com/FrizzleM/siboot). It builds this repository's vendored crates
-and rust-core's `apple_session.rs` and `error_text.rs` through a submodule pinned to one commit, so a change
-here reaches siboot only when that pin moves.
+lives in [FrizzleM/siboot](https://github.com/FrizzleM/siboot). Since 2.0.0 it's a Python program for
+a-Shell with its own engine, so a change here doesn't reach it. Its discontinued rootshell build compiled
+this repository's vendored crates through a submodule pinned to one commit.
 
 ## Contributing
 
